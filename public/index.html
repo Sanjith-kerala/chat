@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QuietChat</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro" aria-label="Chat controls">
+        <div>
+          <p class="eyebrow">No login. No profile. No contact sharing.</p>
+          <h1>QuietChat</h1>
+          <p class="lede">A tiny anonymous room that pairs you with one stranger at a time and forgets the conversation when you leave.</p>
+        </div>
+
+        <div class="rules" aria-label="Privacy rules">
+          <span>Contact details are blocked</span>
+          <span>Chats are not saved</span>
+          <span>Refresh resets your identity</span>
+        </div>
+
+        <div class="control-panel">
+          <label for="topic">Talk about</label>
+          <select id="topic">
+            <option value="anything">Anything</option>
+            <option value="music">Music</option>
+            <option value="movies">Movies</option>
+            <option value="study">Study</option>
+            <option value="games">Games</option>
+            <option value="life">Life</option>
+          </select>
+
+          <div class="actions">
+            <button id="startBtn" type="button">Find stranger</button>
+            <button id="nextBtn" type="button" class="secondary" disabled>Next</button>
+            <button id="leaveBtn" type="button" class="ghost" disabled>Leave</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="chat" aria-label="Anonymous chat">
+        <header class="chat-header">
+          <div>
+            <span class="status-dot" id="statusDot"></span>
+            <strong id="statusText">Offline</strong>
+          </div>
+          <span id="topicBadge">anything</span>
+        </header>
+
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="empty-state">
+            <span>Start a chat when you are ready.</span>
+          </div>
+        </div>
+
+        <p class="typing" id="typing" aria-live="polite"></p>
+
+        <form class="composer" id="composer">
+          <textarea id="messageInput" rows="2" maxlength="500" placeholder="Type without sharing personal details..." disabled></textarea>
+          <button id="sendBtn" type="submit" disabled>Send</button>
+        </form>
+        <p class="guardrail" id="guardrail">Emails, phone numbers, links, social handles, and chat app names are blocked before sending.</p>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
